@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><!---->
+
+<head>
+  <meta charset="UTF-8">
+  <title>Exemplo HTML5 + Bootstrap</title>
+  <link rel="shortcut icon" href="../img/Mini-Logo.png" type="image/png">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Meta tags para SEO -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exemplo de aplicação web usando HTML5, CSS e Bootstrap 5.">
+  <meta name="keywords" content="HTML5, CSS, Bootstrap, WebApp, ICF Formação e Desenvolvimento Web">
+  <meta name="author" content="ICF Formação e Desenvolvimento Web">
+  <meta name="robots" content="index, follow">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark sticky-top navbar-glass">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="../img/logo.png" alt="Logo" class="me-2" style="height: 40px;">
+        <span class="brand-text">FP Travels & Experiences</span>
+      </a>
+
+
+      <!-- Botão Hambúrguer -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item px-2">
+            <a class="nav-link active" href="../index.html">Início</a>
+          </li>
+          <li class="nav-item px-2">
+            <a class="nav-link" href="../index.html">Passeios</a>
+          </li>
+
+          <!-- Botões com espaçamento e estilo leve -->
+          <div class="d-flex ms-md-3 gap-2">
+            <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-toggle="modal"
+              data-bs-target="#loginModal">Login</button>
+            <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm" data-bs-toggle="modal"
+              data-bs-target="#cadastroModal">Cadastro</button>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="header-rio header-contatos d-flex align-items-center">
+    <div class="container position-relative"> <!-- Adicionado position-relative -->
+
+      <!-- Botão de Voltar dentro do Rio -->
+      <div class="position-absolute top-0 start-0" style="margin-top: -20px;">
+        <a href="../index.html" class="btn btn-sm btn-outline-light rounded-pill px-3 shadow-sm"
+          style="backdrop-filter: blur(5px); background: rgba(255,255,255,0.1);">
+          <i class="bi bi-arrow-left me-1"></i> Voltar
+        </a>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8 col-lg-6">
+          <span class="badge bg-warning text-dark mb-2 fw-bold text-uppercase">Turismo & Negócios</span>
+          <h1 class="display-3 fw-bold mb-3">Rio de Janeiro</h1>
+          <p class="lead mb-4">Gerencie seus contactos na Cidade Maravilhosa.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <section id="contatos" class="pt-2 pb-5">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col text-center">
+            <h2 class="fw-bold">Contactos</h2>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-11"> <!-- Largura levemente reduzida para não colar nas bordas -->
+            <div class="card shadow-sm border-0">
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <!-- table-custom para o teu CSS, align-middle para alinhar verticalmente -->
+                  <table class="table table-hover mb-0 table-custom align-middle">
+                    <thead class="table-dark"> <!-- Cabeçalho escuro fica mais moderno -->
+                      <tr>
+                        <th>Nome</th>
+                        <th>Empresa</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Whatsapp</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Linha 1 -->
+                      <tr>
+                        <td>Felippe Perrut</td>
+                        <td>Sendas</td>
+                        <td>
+                          <a href="mailto:lipperrut@gmail.com" class="text-decoration-none text-dark">
+                            <i class="bi bi-envelope-fill text-primary me-2"></i>lipperrut@sendas.com
+                          </a>
+                        </td>
+                        <td><span class="badge rounded-pill text-bg-success">Disponível</span></td>
+                        <td>
+                          <a href="https://wa.me" target="_blank" class="text-decoration-none">
+                            <i class="bi bi-whatsapp text-success fs-4"></i>
+                          </a>
+                        </td>
+                      </tr>
+                      <!-- Linha 2 -->
+                      <tr>
+                        <td>Tiago Silva</td>
+                        <td>Nova Linha</td>
+                        <td>
+                          <a href="mailto:tiago.silva@novalinha.pt" class="text-decoration-none text-dark">
+                            <i class="bi bi-envelope-at text-primary me-2"></i>tiago.silva@novalinha.pt
+                          </a>
+                        </td>
+                        <td><span class="badge rounded-pill text-bg-warning">Ocupado</span></td>
+                        <td>
+                          <a href="https://wa.me" target="_blank" class="text-decoration-none">
+                            <i class="bi bi-whatsapp text-success fs-4"></i>
+                          </a>
+                        </td>
+                      </tr>
+                      <!-- Linha 3 -->
+                      <tr>
+                        <td>Inês Costa</td>
+                        <td>Brisa Digital</td>
+                        <td>
+                          <a href="mailto:ines.costa@brisadigital.pt" class="text-decoration-none text-dark">
+                            <i class="bi bi-envelope-at text-primary me-2"></i>ines.costa@brisadigital.pt
+                          </a>
+                        </td>
+                        <td><span class="badge rounded-pill text-bg-success">Disponível</span></td>
+                        <td>
+                          <a href="https://wa.me" target="_blank" class="text-decoration-none">
+                            <i class="bi bi-whatsapp text-success fs-4"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- Modal de Login com validacao nativa HTML5 (sem JS) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="loginModalLabel">Login na plataforma</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <!-- O 'action' define para onde o utilizador vai após clicar no botão -->
+          <form id="loginForm" action="painel.html" method="get">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="teste@rio.pt" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Palavra-passe</label>
+              <input type="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal de Cadastro Completo -->
+  <div class="modal fade" id="cadastroModal" tabindex="-1" aria-labelledby="cadastroModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <!-- modal-lg para largura e centered para o meio da tela -->
+      <div class="modal-content border-0 shadow-lg">
+
+        <!-- Cabeçalho com cor de destaque -->
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold" id="cadastroModalLabel">
+            <i class="bi bi-person-plus-fill me-2 text-primary"></i>Criar Conta
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <form id="formCompleto">
+
+            <!-- SECÇÃO 1: Identificação -->
+            <div class="mb-4">
+              <h6 class="text-uppercase text-muted fw-bold small border-bottom pb-2 mb-3">1. Identificação Pessoal</h6>
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label class="form-label fw-bold">Nome Completo</label>
+                  <input type="text" class="form-control" placeholder="Como no documento" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Data de Nascimento</label>
+                  <input type="date" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">E-mail</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input type="email" class="form-control" placeholder="seu@email.com" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Telemóvel (WhatsApp)</label>
+                  <div class="input-group">
+                    <span class="input-group-text text-success"><i class="bi bi-whatsapp"></i></span>
+                    <input type="tel" class="form-control" placeholder="+351 9xx xxx xxx">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECÇÃO 2: Morada -->
+            <div class="mb-4">
+              <h6 class="text-uppercase text-muted fw-bold small border-bottom pb-2 mb-3">2. Endereço de Residência</h6>
+              <div class="row g-3">
+                <div class="col-md-9">
+                  <label class="form-label fw-bold">Morada</label>
+                  <input type="text" class="form-control" placeholder="Rua, número, andar...">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Cód. Postal</label>
+                  <input type="text" class="form-control" placeholder="0000-000">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Cidade / Estado</label>
+                  <input type="text" class="form-control" placeholder="Ex: Rio de Janeiro, RJ">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">País</label>
+                  <select class="form-select">
+                    <option value="PT">Portugal</option>
+                    <option value="BR" selected>Brasil</option>
+                    <option value="OUTRO">Outro</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECÇÃO 3: Perfil do Cliente -->
+            <div class="mb-3">
+              <h6 class="text-uppercase text-muted fw-bold small border-bottom pb-2 mb-3">3. Preferências de Turismo
+              </h6>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label fw-bold">Quais os seus passeios favoritos? (Pode escolher vários)</label>
+                  <div class="d-flex flex-wrap gap-3 p-2 bg-light rounded">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check1">
+                      <label class="form-check-label" for="check1">Natureza & Trilhos</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check2">
+                      <label class="form-check-label" for="check2">Praias & Sol</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check3">
+                      <label class="form-check-label" for="check3">História & Museus</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check4">
+                      <label class="form-check-label" for="check4">Noite & Gastronomia</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">Observações ou necessidades (Alergias, mobilidade, etc.)</label>
+                  <textarea class="form-control" rows="2"
+                    placeholder="Algum detalhe importante para a sua viagem?"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rodapé do Modal -->
+            <div class="modal-footer border-0 px-0 pb-0">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary px-4 fw-bold">Criar Conta</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer-custom pt-5 pb-4">
+    <div class="container text-center">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <!-- Nome/Logo Centralizado -->
+          <h5 class="brand-text mb-3" style="color: #4682B4;">FP Travels & Experiences</h5>
+
+          <!-- Links Rápidos em Linha -->
+          <ul class="list-inline mb-4">
+            <li class="list-inline-item px-2">
+              <a href="../index.html" class="footer-link">Início</a>
+            </li>
+            <li class="list-inline-item px-2">
+              <a href="../index.html#passeios" class="footer-link">Passeios</a>
+            </li>
+            <li class="list-inline-item px-2">
+              <a href="../html/contatos.html" class="footer-link">Contactos</a>
+            </li>
+          </ul>
+
+          <!-- Ícones Sociais -->
+          <div class="social-icons mb-4">
+            <a href="#" class="mx-2"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="mx-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="mx-2"><i class="bi bi-whatsapp"></i></a>
+          </div>
+
+          <!-- Copyright e Assinatura -->
+          <hr class="my-4 border-secondary opacity-25">
+          <p class="small text-muted mb-1">&copy; 2024 Felippe Perrut - Todos os direitos reservados.</p>
+          <p class="small fw-bold" style="color: rgba(255,255,255,0.5);">
+            Desenvolvido por <span style="color: #4682B4;">@Felippe Perrut</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+</html>

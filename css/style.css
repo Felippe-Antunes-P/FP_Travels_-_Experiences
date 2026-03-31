@@ -1,0 +1,234 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f9fbfd;
+}
+
+.header-default {
+  background-color: #b7ccd1;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 50px;
+}
+
+/* Ajuste de Scroll para a Navbar não tapar o título */
+#passeios, #mapa, section#mapa, div#passeios {
+    scroll-margin-top: 120px !important;
+}
+
+main {
+  background: linear-gradient(to right, #ffffff 0%, #c6e5ec 100%);
+  padding: 20px;
+}
+
+/* Efeito de Vidro Translúcido na Navbar */
+.navbar-glass {
+    background-color: rgba(33, 37, 41, 0.85) !important; /* Escuro mas transparente */
+    backdrop-filter: blur(10px); /* Desfoque do fundo */
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Estilo do Texto da Marca */
+.brand-text {
+    /* Mesma cor branca suave dos links da navbar (85% opacidade) */
+    color: rgba(255, 255, 255, 0.85) !important; 
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease; /* Transição suave para a cor */
+    white-space: nowrap;
+}
+
+/* Hover suave nos links */
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #4682B4 !important;
+}
+
+/* Ajuste dos botões para não parecerem "pesados" */
+.navbar .btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* --- NAVBAR & LOGO --- */
+.navbar-brand img {
+  height: 50px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px #87CEFA;
+}
+
+/* Efeito ao passar o rato (Hover) igual aos outros links */
+.navbar-brand:hover .brand-text {
+    color: #4682B4 !important; /* Muda para o azul no hover */
+}
+.nav-item a {
+  font-size: 16px;
+  color: #e3f2fd;
+  transition: transform 0.3s ease;
+}
+
+/* --- CARROSSEL --- */
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+}
+
+/* --- RESPONSIVIDADE (CORRIGIDO: Fecho de Chave Adicionado) --- */
+@media (max-width: 768px) {
+    .carousel-item img {
+        height: 300px;
+    }
+} /* <--- Faltava esta chave no teu código! */
+
+/* --- HEADER RIO --- */
+.header-rio {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('../img/rio.jpg'); 
+    background-size: cover;
+    background-position: center;
+    min-height: 600px;
+    color: white;
+    margin-bottom: 80px;
+    display: flex;
+    align-items: center;
+    overflow: visible !important; /* Importante para o card poder "subir" sem ser cortado */
+}
+/* Esta regra só vai funcionar quando as duas classes estiverem juntas */
+.header-rio.header-contatos {
+    margin-bottom: 10px !important; /* Espaço bem pequeno */
+    padding: 40px 0 !important;     /* Reduz a altura interna do banner */
+    min-height: 250px !important;   /* Ajusta a altura mínima se necessário */
+    padding-top: 20px;
+}
+
+.header-contatos .container {
+    padding-top: 20px; /* Dá um espaço para o botão respirar no topo da imagem */
+}
+
+.btn-outline-light:hover {
+    background-color: #4682B4 !important;
+    border-color: #4682B4 !important;
+    color: white !important;
+}
+
+/* --- EFEITO DOS CARDS (O que não estava a funcionar) --- */
+.card-efeito {
+    transition: transform 0.4s ease, box-shadow 0.4s ease!important;
+}
+
+.card-efeito:hover {
+    /* Sobe apenas 8px e o aumento é quase impercetível (1.01) */
+    transform: translateY(-8px) scale(1.01) !important; 
+    /* Sombra mais clara e espalhada */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+    z-index: 5;
+    cursor: pointer;
+}
+
+/* ✅ Animação de entrada da esquerda */
+.ani-esquerda {
+    animation: slideEsquerda 0.8s ease forwards;
+}
+
+@keyframes slideEsquerda {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ✅ Animação de entrada da direita */
+.ani-direita {
+    animation: slideDireita 0.8s ease forwards;
+}
+
+@keyframes slideDireita {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Zoom na imagem dos passeios */
+.card-efeito .card-img-top {
+    transition: transform 0.8s ease;
+}
+
+.card-efeito:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+.card {
+    overflow: hidden !important;
+    border: none;
+}
+
+/* --- GRID & TABELA --- */
+.custom-gap {
+    display: flex;
+    gap: 100px; 
+}
+
+@media (max-width: 991px) {
+    .custom-gap {
+        gap: 20px;
+    }
+}
+
+
+.table-custom th, .table-custom td {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 12px 8px !important;
+}
+/* --inicio do footer--*/
+.footer-custom {
+    background-color: #1a1d20; /* Tom um pouco mais escuro para contraste */
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.list-inline-item .footer-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.list-inline-item .footer-link:hover {
+    color: #4682B4 !important;
+}
+
+.social-icons i {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+}
+
+.social-icons i:hover {
+    color: #4682B4;
+    transform: scale(1.2); /* Pequeno pulo no ícone ao passar o rato */
+}
+
+

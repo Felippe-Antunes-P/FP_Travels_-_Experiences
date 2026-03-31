@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><!---->
+
+<head>
+  <meta charset="UTF-8">
+  <title>Exemplo HTML5 + Bootstrap</title>
+  <link rel="shortcut icon" href="./img/Mini-Logo.png" type="image/png">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- Meta tags para SEO -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exemplo de aplicação web usando HTML5, CSS e Bootstrap 5.">
+  <meta name="keywords" content="HTML5, CSS, Bootstrap, WebApp, ICF Formação e Desenvolvimento Web">
+  <meta name="author" content="ICF Formação e Desenvolvimento Web">
+  <meta name="robots" content="index, follow">
+</head>
+<!-- Botão Topo -->
+<a id="btnTopo" href="#" 
+   class="btn btn-sm btn-outline-light rounded-pill px-3 shadow-sm"
+   style="position: fixed; bottom: 30px; right: 30px; backdrop-filter: blur(5px); background: rgba(255,255,255,0.1); display: none;">
+    <i class="bi bi-arrow-up me-1"></i> Topo
+</a>
+
+<script>
+  window.addEventListener('scroll', function() {
+    const btn = document.getElementById('btnTopo');
+    if (window.scrollY > 300) {
+      btn.style.display = 'block';
+    } else {
+      btn.style.display = 'none';
+    }
+  });
+</script>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark sticky-top navbar-glass">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="./img/logo.png" alt="Logo" class="me-2" style="height: 40px;">
+        <!-- O nome deve estar todo dentro desta span -->
+        <span class="brand-text">FP Travels & Experiences</span>
+      </a>
+
+      <!-- Botão Hambúrguer -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item px-2">
+            <a class="nav-link active" href="./index.html">Início</a>
+          </li>
+          <li class="nav-item px-2">
+            <a class="nav-link" href="#passeios">Passeios</a>
+          </li>
+          <li class="nav-item px-2">
+            <a class="nav-link" href="./html/contatos.html">Contactos</a>
+          </li>
+
+          <!-- Botões de Ação -->
+          <div class="d-flex ms-md-3 gap-2 mt-3 mt-md-0">
+            <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-toggle="modal"
+              data-bs-target="#loginModal">Login</button>
+            <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm" data-bs-toggle="modal"
+              data-bs-target="#cadastroModal">Cadastro</button>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="header-rio d-flex align-items-center mb-5" style="background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+           url('./img/rio.jpg') no-repeat center center; 
+           background-size: cover; 
+           min-height: 600px;">
+
+    <div class="container">
+      <div class="row justify-content-center custom-gap">
+
+        <!-- Card Inicio da ESQUERDA -->
+        <div class="col-md-6 col-lg-5 ani-esquerda">
+          <div class="card shadow-lg p-4 p-md-5 h-100 card-efeito" style="background: rgba(255, 255, 255, 0.15); 
+                backdrop-filter: blur(3px); 
+                -webkit-backdrop-filter: blur(3px); 
+                border: 1px solid rgba(255, 255, 255, 0.3); 
+                border-radius: 15px;">
+            <!-- Mudança: text-center (sem md-start) e align-items-center -->
+            <div class="card-body text-white d-flex flex-column text-center align-items-center">
+              <!-- mx-auto garante que o badge fique no meio -->
+              <span class="badge bg-warning text-dark mb-3 fw-bold text-uppercase w-fit-content mx-auto">Turismo &
+                Negócios</span>
+              <h1 class="display-5 fw-bold mb-3">Rio de Janeiro</h1>
+              <p class="lead mb-4">Gerencie seus contactos na Cidade Maravilhosa com a melhor experiência de navegação.
+              </p>
+              <div class="mt-auto">
+                <a href="../Projeto_teste/html/contatos.html" class="btn btn-primary btn-lg px-4 shadow">Contatos</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Inicio da DIREITA -->
+        <div class="col-md-6 col-lg-5 ani-direita">
+          <div class="card shadow-lg p-4 p-md-5 h-100 card-efeito" style="background: rgba(255, 255, 255, 0.15); 
+                backdrop-filter: blur(3px); 
+                -webkit-backdrop-filter: blur(3px); 
+                border: 1px solid rgba(255, 255, 255, 0.3); 
+                border-radius: 15px;">
+            <!-- Mudança: text-center e align-items-center -->
+            <div class="card-body text-white d-flex flex-column text-center align-items-center">
+              <span class="badge bg-info text-dark mb-3 fw-bold text-uppercase w-fit-content mx-auto">Novidades</span>
+              <h1 class="display-5 fw-bold mb-3">Próximos Destinos</h1>
+              <p class="lead mb-4">Descubra novos roteiros exclusivos e experiências personalizadas para a sua viagem.
+              </p>
+              <div class="mt-auto">
+                <a href="#mapa" class="btn btn-primary btn-lg px-4 shadow">Saber Mais</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- Fim da Row -->
+    </div> <!-- Fim do Container -->
+  </header>
+
+  <!-- Cards -->
+  <main>
+    <div id="passeios" class="container my-5">
+      <h2 class="text-center mb-5">Passeios</h2>
+      <div class="row">
+        <!-- Card 1 -->
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100 card-efeito">
+            <img src="./img/cristo_redentor.jpg" class="card-img-top" alt="Cristo Redentor" style="object-fit: cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold">Cristo Redentor</h5>
+              <p class="card-text">Visite uma das sete maravilhas do mundo moderno.</p>
+              <a href="https://web.whatsapp.com/" target="_blank" class="btn btn-primary">Reservar agora</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100 card-efeito">
+            <img src="./img/tijuca.jpg" class="card-img-top" alt="Cristo Redentor" style="object-fit: cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold">Parque Nacional da Tijuca</h5>
+              <p class="card-text">Visite uma das sete maravilhas do mundo moderno.</p>
+              <a href="https://web.whatsapp.com/" target="_blank" class="btn btn-primary">Reservar agora</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100 card-efeito">
+            <img src="./img/Copacabana.jpg" class="card-img-top" alt="Cristo Redentor" style="object-fit: cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold">Praia de Copacabana</h5>
+              <p class="card-text">Visite uma das sete maravilhas do mundo moderno.</p>
+              <a href="https://web.whatsapp.com/" target="_blank" class="btn btn-primary">Reservar agora</a>
+            </div>
+          </div>
+        </div> <!-- fecha a row dos cards -->
+      </div> <!-- fecha o container dos passeios -->
+
+      <section id="mapa" class="section-space my-5">
+        <div class="container">
+          <div class="row g-4 align-items-stretch">
+
+            <!--Carrossel-->
+
+            <div id="carouselExampleCaptions" class="carousel slide shadow-lg rounded mt-0" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                  aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                  aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                  aria-label="Slide 3"></button>
+              </div>
+              <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active" data-bs-interval="3000">
+                  <img src="./img/cristo_redentor.jpg" class="d-block w-100" alt="Cristo Redentor">
+                  <div class="carousel-caption d-none d-md-block p-3 rounded" style="background: rgba(0,0,0,0.5);">
+                    <h5 class="fw-bold">Cristo Redentor</h5>
+                    <p>A vista mais famosa do mundo a partir do Cristo Redentor.</p>
+                  </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item" data-bs-interval="3000">
+                  <img src="./img/pao_de_acuca_corcovado.jpg" class="d-block w-100" alt="Pão de Açúcar">
+                  <div class="carousel-caption d-none d-md-block p-3 rounded" style="background: rgba(0,0,0,0.5);">
+                    <h5 class="fw-bold">Pão de Açúcar</h5>
+                    <p>Um passeio de teleférico inesquecível pela Baía de Guanabara.</p>
+                  </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item" data-bs-interval="3000">
+                  <img src="./img/Copacabana.jpg" class="d-block w-100" alt="Copacabana">
+                  <div class="carousel-caption d-none d-md-block p-3 rounded" style="background: rgba(0,0,0,0.5);">
+                    <h5 class="fw-bold">Praia de Copacabana</h5>
+                    <p>Sol, mar e a energia única da Princesinha do Mar.</p>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+              </button>
+            </div>
+
+            <!-- Coluna da Esquerda (Card com Imagem) -->
+            <div class="col-lg-5">
+              <div class="card h-100 info-card d-flex flex-column overflow-hidden border-0 shadow-sm">
+                <div class="card-body">
+                  <h2 class="section-title h4">Localização da equipa</h2>
+                  <p class="text-secondary small">Ponto de encontro dos grupos no Rio de Janeiro.</p>
+                  <ul class="app-list mb-0 small">
+                    <li>Rio de Janeiro, Brasil</li>
+                    <li>Uso: Ponto de referência para encontros</li>
+                    <li>Windsor Copa Hotel</li>
+                  </ul>
+                </div>
+                <!-- Imagem no fundo do card -->
+                <div class="mt-auto">
+                  <img src="./img/ponto_de_encontro.jpg" class="img-fluid w-100"
+                    style="height: 200px; object-fit: cover;" alt="Ponto de encontro">
+                </div>
+              </div>
+            </div>
+            <!-- Coluna da Direita (Mapa) -->
+            <div class="col-lg-7">
+              <div class="card map-card h-100 shadow-sm border-0 overflow-hidden">
+                <!-- Mudança: h-100 no ratio para alinhar altura com o card da esquerda -->
+                <div class="ratio ratio-16x9 h-100">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26593.836949815122!2d-43.204389796332826!3d-22.972560356985223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bd556b01a52d3%3A0x10ed1450d4efd28f!2sWindsor%20Copa%20Hotel!5e1!3m2!1spt-PT!2spt!4v1773507576362!5m2!1spt-PT!2spt"
+                    style="border:0; min-height: 300px;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div> <!-- Fecha a Row -->
+        </div> <!-- Fecha o Container -->
+      </section> <!-- Fecha a Section -->
+  </main>
+
+
+  <!-- Modal de Login com validacao nativa HTML5 (sem JS) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="loginModalLabel">Login na plataforma</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <!-- O 'action' define para onde o utilizador vai após clicar no botão -->
+          <form id="loginForm" action="painel.html" method="get">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="teste@rio.pt" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Palavra-passe</label>
+              <input type="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal de Cadastro Completo -->
+  <div class="modal fade" id="cadastroModal" tabindex="-1" aria-labelledby="cadastroModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <!-- modal-lg para largura e centered para o meio da tela -->
+      <div class="modal-content border-0 shadow-lg">
+
+        <!-- Cabeçalho com cor de destaque -->
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold" id="cadastroModalLabel">
+            <i class="bi bi-person-plus-fill me-2 text-primary"></i>Criar Conta
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <form id="formCompleto">
+
+            <!-- SECÇÃO 1: Identificação -->
+            <div class="mb-4">
+              <h6 class="text-uppercase text-muted fw-bold small border-bottom pb-2 mb-3">1. Identificação Pessoal</h6>
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label class="form-label fw-bold">Nome Completo</label>
+                  <input type="text" class="form-control" placeholder="Como no documento" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Data de Nascimento</label>
+                  <input type="date" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">E-mail</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input type="email" class="form-control" placeholder="seu@email.com" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Telemóvel (WhatsApp)</label>
+                  <div class="input-group">
+                    <span class="input-group-text text-success"><i class="bi bi-whatsapp"></i></span>
+                    <input type="tel" class="form-control" placeholder="+351 9xx xxx xxx">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECÇÃO 2: Morada -->
+            <div class="mb-4">
+              <h6 class="text-uppercase text-muted fw-bold small border-bottom pb-2 mb-3">2. Endereço de Residência</h6>
+              <div class="row g-3">
+                <div class="col-md-9">
+                  <label class="form-label fw-bold">Morada</label>
+                  <input type="text" class="form-control" placeholder="Rua, número, andar...">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Cód. Postal</label>
+                  <input type="text" class="form-control" placeholder="0000-000">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Cidade / Estado</label>
+                  <input type="text" class="form-control" placeholder="Ex: Rio de Janeiro, RJ">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">País</label>
+                  <select class="form-select">
+                    <option value="PT">Portugal</option>
+                    <option value="BR" selected>Brasil</option>
+                    <option value="OUTRO">Outro</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECÇÃO 3: Perfil do Cliente -->
+            <div class="mb-3">
+              <h6 class="text-uppercase text-muted fw-bold small border-bottom pb-2 mb-3">3. Preferências de Turismo
+              </h6>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label fw-bold">Quais os seus passeios favoritos? (Pode escolher vários)</label>
+                  <div class="d-flex flex-wrap gap-3 p-2 bg-light rounded">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check1">
+                      <label class="form-check-label" for="check1">Natureza & Trilhos</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check2">
+                      <label class="form-check-label" for="check2">Praias & Sol</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check3">
+                      <label class="form-check-label" for="check3">História & Museus</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="check4">
+                      <label class="form-check-label" for="check4">Noite & Gastronomia</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">Observações ou necessidades (Alergias, mobilidade, etc.)</label>
+                  <textarea class="form-control" rows="2"
+                    placeholder="Algum detalhe importante para a sua viagem?"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rodapé do Modal -->
+            <div class="modal-footer border-0 px-0 pb-0">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary px-4 fw-bold">Criar Conta</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-custom pt-5 pb-4">
+    <div class="container text-center">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <!-- Nome/Logo Centralizado -->
+          <h5 class="brand-text mb-3" style="color: #4682B4;">FP Travels & Experiences</h5>
+
+          <!-- Links Rápidos em Linha -->
+          <ul class="list-inline mb-4">
+            <li class="list-inline-item px-2"><a href="../Projeto_teste/index.html" class="footer-link">Início</a></li>
+            <li class="list-inline-item px-2"><a href="../Projeto_teste/index.html#passeios"
+                class="footer-link">Passeios</a></li>
+            <li class="list-inline-item px-2"><a href="../Projeto_teste/html/contatos.html"
+                class="footer-link">Contactos</a></li>
+          </ul>
+
+          <!-- Ícones Sociais -->
+          <div class="social-icons mb-4">
+            <a href="#" class="mx-2"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="mx-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="mx-2"><i class="bi bi-whatsapp"></i></a>
+          </div>
+
+          <!-- Copyright e Assinatura -->
+          <hr class="my-4 border-secondary opacity-25">
+          <p class="small text-muted mb-1">&copy; 2024 Felippe Perrut - Todos os direitos reservados.</p>
+          <p class="small fw-bold" style="color: rgba(255,255,255,0.5);">
+            Desenvolvido por <span style="color: #4682B4;">@Felippe Perrut</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</html>
